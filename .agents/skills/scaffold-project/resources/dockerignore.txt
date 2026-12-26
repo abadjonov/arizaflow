@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.venv
+venv
+media
+staticfiles
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+htmlcov
+.ruff_cache
+.idea
+.vscode
+.agents
