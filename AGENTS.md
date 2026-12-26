@@ -19,6 +19,7 @@ Frontend, HTML sahifa, template **yozilmaydi**.
 - Har yangi funksiya bilan birga test yoziladi (`pytest` + `factory-boy`).
 - Maxfiy qiymatlar faqat `.env` da. `.env`, `media/`, `__pycache__/` hech qachon commit qilinmaydi.
 - README §24 dagi **E1–E11** qo'shimcha topshiriqlarni foydalanuvchi aniq so'ramaguncha QILMA.
+- Ish rejasi va progress — [PLAN.md](PLAN.md) (7 kunlik). Har bir band bajarilib tekshirilgach, `PLAN.md` dagi tegishli `- [ ]` ni `- [x]` ga o'zgartir.
 
 ## Ish uslubi (mentor rejimi)
 

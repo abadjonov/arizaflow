@@ -1,27 +1,16 @@
-# Kunlik ish rejasi (README §23)
+# 7 kunlik ish rejasi (qisqa xarita — batafsil: `PLAN.md`)
 
-| Kun | Vazifa | Tekshiriladigan natija |
-| --- | --- | --- |
-| 1 | Repo, Django, settings base/dev/prod, custom User, Dockerfile, compose (web+db) | `docker compose up` bilan loyiha ochiladi |
-| 2 | Auth: register, JWT, me; Swagger; rollar | Swagger'da login ishlaydi |
-| 3 | Department, Category modellari va admin CRUD | Admin bo'lim/kategoriya boshqaradi |
-| 4 | Xodimlar: operator/manager yaratish, rol berish, permission class'lar | 4 ta rol ishlaydi |
-| 5 | Application modeli, noyob raqam, yaratish, SLA deadline | User ariza yuboradi |
-| 6 | Ro'yxat/batafsil: rolga qarab queryset, filter, qidiruv, pagination | Har rol faqat o'z qamrovini ko'radi |
-| 7 | ApplicationHistory, services skeleti, take va assign (concurrency) | Biriktirish tarixga yoziladi |
-| 8 | Status o'tishlari, change-status, provide-info, change-priority | To'liq hayot sikli ishlaydi |
-| 9 | Status va permission testlari (parametrlangan) | Asosiy qoidalar test bilan qoplangan |
-| 10 | ApplicationComment — ochiq va ichki | Ichki izohlar yashirin |
-| 11 | ApplicationAttachment — yuklash, validatsiya, himoyalangan download | Fayllar xavfsiz |
-| 12 | seed_data, refactoring, Swagger tavsiflari | Bir buyruq bilan demo ma'lumot |
-| 13 | Redis + Celery: redis, worker; birinchi task | Task worker'da bajariladi |
-| 14 | Telegram: bog'lash, T1–T4 Celery orqali | Xabarlar keladi |
-| 15 | Bot: /my, /status | Bot orqali holat tekshiriladi |
-| 16 | Celery Beat, check_sla_overdue, T7 | Muddati o'tganlar belgilanadi |
-| 17 | Dashboard: stats, overdue, workload, my; Redis kesh | Statistika ishlaydi |
-| 18 | Qolgan testlar, coverage | Testlar o'tadi |
-| 19 | docker-compose.prod.yml, gunicorn, Nginx | Prod konfiguratsiya tayyor |
-| 20 | Deployment | Loyiha internetda ishlaydi |
-| 21–25 | Zaxira: xatolar, README, ER diagramma, himoyaga tayyorgarlik | Topshirishga tayyor |
+> README §23 dagi 20–25 kunlik reja 7 kunga zichlashtirilgan. To'liq checkbox ro'yxati repo ildizidagi `PLAN.md` da.
 
-**Eng muhim kunlar — 6, 7, 8.**
+| Kun | README §23 ekvivalenti | Asosiy vazifalar | Tekshiriladigan natija |
+| :---: | :---: | --- | --- |
+| **0** | Tayyorgarlik | Repo, Antigravity `.agents/`, Docker Server | ✅ Bajarilgan |
+| **1** | 1–2-kunlar | Django skelet, settings split, Custom User, Docker (`web`+`db`), `BusinessError`, JWT auth, Swagger | `docker compose up`, Swagger'da login va auth testlari |
+| **2** | 3–4-kunlar | `Department`, `Category`, `User.department` constraint, Permission class'lar, `/staff/`, `/users/{id}/role/` | 4 ta rol va CRUD/staff testlari |
+| **3** | 5–7-kunlar | `Application` (noyob `number`, SLA), `ApplicationHistory` (o'zgarmas), `selectors.py`, filterlar, `take`/`assign` | Rolga qarab qamrov (404), concurrency, tarix |
+| **4** | 8–12-kunlar | `ALLOWED_TRANSITIONS`, `change_status`, `provide_info`, `change_priority`, `Comment` (BR-14), `Attachment` (BR-15/18), `seed_data` | To'liq hayot sikli, himoyalangan fayllar, parametrlangan testlar |
+| **5** | 13, 16–17-kunlar | `redis`, `worker`, `beat`, Redis kesh, `check_sla_overdue` (T7), Dashboard (`stats`, `overdue`, `workload`, `my`) | 5 ta servis, SLA avtomatik belgilash, keshlangan statistika |
+| **6** | 14–15-kunlar | Telegram T1–T7 (`messages.py`, `tasks.py`, `on_commit`), `/telegram/*`, `/bot/*` (BR-19), `aiogram 3` bot | 6 ta servis, bot `/my` va `/status`, xabarnomalar |
+| **7** | 18–25-kunlar | §21 testlar (80%+), `ruff`, `security-review`, `docker-compose.prod.yml` + Nginx, HTTPS deploy, README, himoya | Deploy jonli, §29 checklist 100%, demo tayyor |
+
+**Eng muhim kunlar — 3 va 4.**
