@@ -1,6 +1,7 @@
 import pytest
 from rest_framework.test import APIClient
 
+from apps.organization.tests.factories import CategoryFactory, DepartmentFactory
 from apps.users.tests.factories import (
     AdminFactory,
     ManagerFactory,
@@ -22,6 +23,16 @@ def api_as():
         return client
 
     return _make
+
+
+@pytest.fixture
+def department(db):
+    return DepartmentFactory()
+
+
+@pytest.fixture
+def category(db, department):
+    return CategoryFactory(department=department)
 
 
 @pytest.fixture
