@@ -37,13 +37,13 @@
 > Branch: `feature/auth` · README §10.2, §11.1, §13.2, §18–§20 (1–2-kunlar)
 
 ### Skelet va Docker bazasi
-- [ ] `requirements.txt`, `.env.example`, `.env` (git'ga tushmaydi), `.gitignore`, `.dockerignore`, `.gitattributes` (`*.sh text eol=lf`), `pytest.ini`, `ruff.toml` fayllarini yaratish
-- [ ] Django 5 loyihasini yaratish va `config/settings/{base,dev,prod}.py` ga bo'lish (`django-environ`, `TIME_ZONE=Asia/Tashkent`, `SLA_HOURS_*`, `MAX_UPLOAD_*`)
-- [ ] `apps/` tuzilmasini yaratish: `users`, `organization`, `applications`, `dashboard`, `notifications`, `core`
-- [ ] **Custom `User`** modelini **birinchi `migrate` dan oldin** yaratish (`AbstractUser`, `email` login, `phone_number`, `role`, `telegram_chat_id`, `telegram_link_token`, `UserManager`, `AUTH_USER_MODEL = "users.User"`)
-- [ ] `Dockerfile` va `docker-compose.yml` (`web` + `db` postgres:16 + `healthcheck` + `postgres_data`, `media_data` volume'lar) yozish
-- [ ] `GET /health/` endpointini yozish (DB ulanish tekshiruvi)
-- [ ] `BusinessError` + custom `EXCEPTION_HANDLER` (`{"detail", "code"}` yagona formati) yozish
+- [x] `requirements.txt`, `.env.example`, `.env` (git'ga tushmaydi), `.gitignore`, `.dockerignore`, `.gitattributes` (`*.sh text eol=lf`), `pytest.ini`, `ruff.toml` fayllarini yaratish
+- [x] Django 5 loyihasini yaratish va `config/settings/{base,dev,prod}.py` ga bo'lish (`django-environ`, `TIME_ZONE=Asia/Tashkent`, `SLA_HOURS_*`, `MAX_UPLOAD_*`)
+- [x] `apps/` tuzilmasini yaratish: `users`, `organization`, `applications`, `dashboard`, `notifications`, `core`
+- [x] **Custom `User`** modelini **birinchi `migrate` dan oldin** yaratish (`AbstractUser`, `email` login, `phone_number`, `role`, `telegram_chat_id`, `telegram_link_token`, `UserManager`, `AUTH_USER_MODEL = "users.User"`)
+- [x] `Dockerfile` va `docker-compose.yml` (`web` + `db` postgres:16 + `healthcheck` + `postgres_data`, `media_data` volume'lar) yozish
+- [x] `GET /health/` endpointini yozish (DB ulanish tekshiruvi)
+- [x] `BusinessError` + custom `EXCEPTION_HANDLER` (`{"detail", "code"}` yagona formati) yozish
 
 ### Auth, JWT va Swagger
 - [ ] `djangorestframework-simplejwt`, `drf-spectacular`, `django-cors-headers`, `PageNumberPagination` sozlash

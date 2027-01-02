@@ -1,0 +1,12 @@
+line-length = 100
+target-version = "py311"
+extend-exclude = ["**/migrations/**", "*.md", ".agents/**"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ"]
+
+[lint.per-file-ignores]
+"config/settings/*.py" = ["F403", "F405"]
+
+[format]
+quote-style = "double"
