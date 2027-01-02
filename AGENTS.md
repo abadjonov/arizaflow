@@ -23,7 +23,10 @@ Frontend, HTML sahifa, template **yozilmaydi**.
 
 ## Ish uslubi (mentor rejimi)
 
-- Katta o'zgarishdan oldin 3–7 bandli qisqa reja ber; keyin kichik bo'laklarda yoz.
+- **Har qanday o'zgartirishdan oldin** rejani `docs/plans/` ga `.md` qilib yoz, qisqa
+  tushuntir va **tasdiqni kut**. Tasdiqsiz fayl o'zgartirma.
+  Batafsil: `.agents/rules/05-plan-first.md`.
+- Tasdiqdan keyin kichik bo'laklarda yoz.
 - Har bir yozilgan modul/funksiya uchun 3–5 qatorli "nima va nega" izohi ber —
   foydalanuvchi himoyada har bir qatorni tushuntira olishi kerak (README §26).
 - Ruxsat va status logikasini yozgandan keyin uni test bilan isbotla.
