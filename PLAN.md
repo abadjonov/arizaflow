@@ -12,7 +12,7 @@
 | Kun | Fokus | Branch(lar) | Asosiy natija |
 | :---: | --- | --- | --- |
 | **0** | Tayyorgarlik (`.agents/`, Docker) | `main` | ✅ Bajarilgan (`f26e8fa`) |
-| **1** | Skelet, Custom User, Auth, Swagger | `feature/auth` | `docker compose up`, JWT login, Swagger ishlaydi |
+| **1** | Skelet, Custom User, Auth, Swagger | `feature/auth` | ✅ Bajarilgan (`docker compose up`, JWT, Swagger) |
 | **2** | Department, Category, Staff, Permissions | `feature/organization`, `feature/staff` | 4 ta rol, bo'lim/kategoriya/xodim CRUD ishlaydi |
 | **3** | `Application`, Selectors, Filterlar, Tarix, `take`/`assign` | `feature/applications` | Qamrov (404), filterlar, concurrency va tarix |
 | **4** | Status mashinasi, Izohlar, Fayllar, `seed_data` | `feature/status-flow`, `feature/attachments` | To'liq hayot sikli, himoyalangan fayllar, demo ma'lumot |
@@ -32,7 +32,7 @@
 
 ---
 
-## 1-kun: Loyiha skeleti, Custom User, Auth va Swagger
+## 1-kun: Loyiha skeleti, Custom User, Auth va Swagger ✅
 
 > Branch: `feature/auth` · README §10.2, §11.1, §13.2, §18–§20 (1–2-kunlar)
 
@@ -46,16 +46,16 @@
 - [x] `BusinessError` + custom `EXCEPTION_HANDLER` (`{"detail", "code"}` yagona formati) yozish
 
 ### Auth, JWT va Swagger
-- [ ] `djangorestframework-simplejwt`, `drf-spectacular`, `django-cors-headers`, `PageNumberPagination` sozlash
-- [ ] `POST /api/v1/auth/register/` — rol har doim `user` (BR-8, `role`/`department` `read_only`), `validate_password`, telefon regex `^\+998\d{9}$`
-- [ ] `POST /api/v1/auth/login/` (bloklangan `is_active=False` user login qila olmaydi — BR-20) va `POST /api/v1/auth/token/refresh/`
-- [ ] `GET /api/v1/auth/me/` va `PATCH /api/v1/auth/me/` (faqat ism, telefon; `role`/`department` o'zgarmaydi)
-- [ ] Swagger UI (`/api/docs/`) va OpenAPI schema (`/api/schema/`) ulash
+- [x] `djangorestframework-simplejwt`, `drf-spectacular`, `django-cors-headers`, `PageNumberPagination` sozlash
+- [x] `POST /api/v1/auth/register/` — rol har doim `user` (BR-8, `role`/`department` `read_only`), `validate_password`, telefon regex `^\+998\d{9}$`
+- [x] `POST /api/v1/auth/login/` (bloklangan `is_active=False` user login qila olmaydi — BR-20) va `POST /api/v1/auth/token/refresh/`
+- [x] `GET /api/v1/auth/me/` va `PATCH /api/v1/auth/me/` (faqat ism, telefon; `role`/`department` o'zgarmaydi)
+- [x] Swagger UI (`/api/docs/`) va OpenAPI schema (`/api/schema/`) ulash
 
 ### 1-kun testlari va tekshiruv
-- [ ] `conftest.py` (`api_as` fixture) va `factories.py` (`UserFactory`, `OperatorFactory`, `ManagerFactory`, `AdminFactory`) yaratish
-- [ ] Auth testlari: `role="admin"` yuborilsa ham `user` bo'ladi; bloklangan user login qila olmaydi; `/auth/me/` profilni qaytaradi va `role` ni o'zgartira olmaydi
-- [ ] Tekshiruv: `docker compose up -d --build`, `migrate`, `createsuperuser`, `/api/docs/` da login ishlaydi, `pytest` va `ruff` yashil, PR/commit
+- [x] `conftest.py` (`api_as` fixture) va `factories.py` (`UserFactory`, `OperatorFactory`, `ManagerFactory`, `AdminFactory`) yaratish
+- [x] Auth testlari: `role="admin"` yuborilsa ham `user` bo'ladi; bloklangan user login qila olmaydi; `/auth/me/` profilni qaytaradi va `role` ni o'zgartira olmaydi
+- [x] Tekshiruv: `docker compose up -d --build`, `migrate`, `createsuperuser`, `/api/docs/` da login ishlaydi, `pytest` va `ruff` yashil, PR/commit
 
 ---
 
