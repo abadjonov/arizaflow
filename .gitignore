@@ -1,0 +1,31 @@
+# Muhit va maxfiy qiymatlar
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Django
+media/
+staticfiles/
+*.sqlite3
+
+# Celery
+celerybeat-schedule*
+celerybeat.pid
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
