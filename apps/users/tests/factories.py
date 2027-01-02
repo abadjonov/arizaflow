@@ -1,5 +1,6 @@
 import factory
 
+from apps.organization.tests.factories import DepartmentFactory
 from apps.users.models import Role, User
 
 DEFAULT_PASSWORD = "TestPassword123!"
@@ -28,11 +29,13 @@ class UserFactory(factory.django.DjangoModelFactory):
 class OperatorFactory(UserFactory):
     email = factory.Sequence(lambda n: f"operator{n}@arizaflow.uz")
     role = Role.OPERATOR
+    department = factory.SubFactory(DepartmentFactory)
 
 
 class ManagerFactory(UserFactory):
     email = factory.Sequence(lambda n: f"manager{n}@arizaflow.uz")
     role = Role.MANAGER
+    department = factory.SubFactory(DepartmentFactory)
 
 
 class AdminFactory(UserFactory):

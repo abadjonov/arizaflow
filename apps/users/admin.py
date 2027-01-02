@@ -7,14 +7,26 @@ from apps.users.models import User
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
     ordering = ("email",)
-    list_display = ("email", "first_name", "last_name", "role", "is_active", "date_joined")
-    list_filter = ("role", "is_active", "is_staff")
+    list_display = (
+        "email",
+        "first_name",
+        "last_name",
+        "role",
+        "department",
+        "is_active",
+        "date_joined",
+    )
+    list_filter = ("role", "department", "is_active", "is_staff")
     search_fields = ("email", "first_name", "last_name", "phone_number")
+    list_select_related = ("department",)
 
     fieldsets = (
         (None, {"fields": ("email", "password")}),
         ("Shaxsiy ma'lumotlar", {"fields": ("first_name", "last_name", "phone_number")}),
-        ("Rol va Telegram", {"fields": ("role", "telegram_chat_id", "telegram_link_token")}),
+        (
+            "Rol, bo'lim va Telegram",
+            {"fields": ("role", "department", "telegram_chat_id", "telegram_link_token")},
+        ),
         (
             "Ruxsatlar",
             {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")},
@@ -32,6 +44,7 @@ class UserAdmin(BaseUserAdmin):
                     "first_name",
                     "last_name",
                     "role",
+                    "department",
                     "password1",
                     "password2",
                 ),

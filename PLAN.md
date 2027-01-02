@@ -13,7 +13,7 @@
 | :---: | --- | --- | --- |
 | **0** | Tayyorgarlik (`.agents/`, Docker) | `main` | ✅ Bajarilgan (`f26e8fa`) |
 | **1** | Skelet, Custom User, Auth, Swagger | `feature/auth` | ✅ Bajarilgan (`docker compose up`, JWT, Swagger) |
-| **2** | Department, Category, Staff, Permissions | `feature/organization`, `feature/staff` | 4 ta rol, bo'lim/kategoriya/xodim CRUD ishlaydi |
+| **2** | Department, Category, Staff, Permissions | `feature/organization`, `feature/staff` | ✅ Bajarilgan (4 ta rol, CRUD, 44/44 test) |
 | **3** | `Application`, Selectors, Filterlar, Tarix, `take`/`assign` | `feature/applications` | Qamrov (404), filterlar, concurrency va tarix |
 | **4** | Status mashinasi, Izohlar, Fayllar, `seed_data` | `feature/status-flow`, `feature/attachments` | To'liq hayot sikli, himoyalangan fayllar, demo ma'lumot |
 | **5** | Redis kesh, Celery/Beat, SLA, Dashboard | `feature/sla-dashboard` | `redis`/`worker`/`beat`, `check_sla_overdue`, statistika |
@@ -59,29 +59,29 @@
 
 ---
 
-## 2-kun: Bo'limlar, Kategoriyalar, Xodimlar va Ruxsatlar
+## 2-kun: Bo'limlar, Kategoriyalar, Xodimlar va Ruxsatlar ✅
 
 > Branchlar: `feature/organization`, `feature/staff` · README §6, §10.3–10.4, §11.2–11.3, §14 (3–4-kunlar)
 
 ### Modellar va constraint'lar
-- [ ] `Department` modeli (`name`, `code`, `description`, `is_active`)
-- [ ] `Category` modeli (`department` `PROTECT`, `name`, `description`, `default_priority`, `is_active`, `UniqueConstraint(department, name)`)
-- [ ] `User.department` FK (`null=True`, `on_delete=PROTECT`) va DB `CheckConstraint`: `role in (operator, manager)` bo'lsa `department` bo'sh bo'lmasin (BR-9)
-- [ ] Django Admin'da `User`, `Department`, `Category` ni qulay ro'yxatdan o'tkazish
+- [x] `Department` modeli (`name`, `code`, `description`, `is_active`)
+- [x] `Category` modeli (`department` `PROTECT`, `name`, `description`, `default_priority`, `is_active`, `UniqueConstraint(department, name)`)
+- [x] `User.department` FK (`null=True`, `on_delete=PROTECT`) va DB `CheckConstraint`: `role in (operator, manager)` bo'lsa `department` bo'sh bo'lmasin (BR-9)
+- [x] Django Admin'da `User`, `Department`, `Category` ni qulay ro'yxatdan o'tkazish
 
 ### Ruxsatlar (Permissions)
-- [ ] `IsApplicant`, `IsStaff`, `IsManagerOrAdmin`, `IsAdmin` permission class'larini yozish
-- [ ] `CanManageApplication` object-level permission class'ini yozish (admin → hammasi, manager → o'z bo'limi, operator → o'ziga biriktirilgan)
+- [x] `IsApplicant`, `IsStaff`, `IsManagerOrAdmin`, `IsAdmin` permission class'larini yozish
+- [x] `CanManageApplication` object-level permission class'ini yozish (admin → hammasi, manager → o'z bo'limi, operator → o'ziga biriktirilgan)
 
 ### Bo'limlar, Kategoriyalar va Xodimlar API
-- [ ] `GET/POST /api/v1/departments/`, `PATCH/DELETE /api/v1/departments/{id}/` (CRUD faqat admin; bog'liq ariza/xodim bo'lsa `409 has_related_objects`)
-- [ ] `GET/POST /api/v1/categories/`, `PATCH/DELETE /api/v1/categories/{id}/` (user — faqat faollari; xodim — barchasi; `?department=`; bog'liq ariza bo'lsa `409 has_related_objects`)
-- [ ] `GET/POST /api/v1/staff/`, `GET/PATCH /api/v1/staff/{id}/` (manager — o'z bo'limi + yuklama/faol arizalar soni; admin — hammasi, yaratish/rol/bo'lim/`is_active`; filterlar `?role=&department=&is_active=`)
-- [ ] `GET /api/v1/users/` va `PATCH /api/v1/users/{id}/role/` (faqat admin; operator/manager uchun `department` majburiy)
+- [x] `GET/POST /api/v1/departments/`, `PATCH/DELETE /api/v1/departments/{id}/` (CRUD faqat admin; bog'liq ariza/xodim bo'lsa `409 has_related_objects`)
+- [x] `GET/POST /api/v1/categories/`, `PATCH/DELETE /api/v1/categories/{id}/` (user — faqat faollari; xodim — barchasi; `?department=`; bog'liq ariza bo'lsa `409 has_related_objects`)
+- [x] `GET/POST /api/v1/staff/`, `GET/PATCH /api/v1/staff/{id}/` (manager — o'z bo'limi + yuklama/faol arizalar soni; admin — hammasi, yaratish/rol/bo'lim/`is_active`; filterlar `?role=&department=&is_active=`)
+- [x] `GET /api/v1/users/` va `PATCH /api/v1/users/{id}/role/` (faqat admin; operator/manager uchun `department` majburiy)
 
 ### 2-kun testlari va tekshiruv
-- [ ] Testlar: faqat admin rol bera oladi (manager → `403`); operator yaratishda `department` majburiy; manager faqat o'z bo'limi xodimlarini ko'radi; bog'liq obyektli bo'lim/kategoriya o'chirilmaydi (`409`); user nofaol kategoriyani ko'rmaydi
-- [ ] Tekshiruv: Swagger tag/tavsiflar to'liq, `pytest` va `ruff` yashil, commit
+- [x] Testlar: faqat admin rol bera oladi (manager → `403`); operator yaratishda `department` majburiy; manager faqat o'z bo'limi xodimlarini ko'radi; bog'liq obyektli bo'lim/kategoriya o'chirilmaydi (`409`); user nofaol kategoriyani ko'rmaydi
+- [x] Tekshiruv: Swagger tag/tavsiflar to'liq, `pytest` va `ruff` yashil, commit
 
 ---
 
